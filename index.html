@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit Roulette</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <main class="hardware-chassis">
+            <div class="upper-panel">
+                <header class="top-section">
+                    <div class="wood-badge">
+                        <div class="rivet top-left"></div>
+                        <div class="rivet top-right"></div>
+                        <div class="rivet bottom-left"></div>
+                        <div class="rivet bottom-right"></div>
+                        <div class="wood-badge-content">
+                            <h1 class="wood-engraved-text">KIT ROULETTE</h1>
+                            <span class="wood-sub-engraved">SERENDIPITOUS DRUM KIT GENERATOR</span>
+                        </div>
+                    </div>
+
+                    <div class="grill-section">
+                        <div class="speaker-grill"></div>
+                        <div class="output-module">
+                            <div class="knob-label">MASTER OUTPUT</div>
+                            <div class="knob main-knob"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="cards-grid">
+                    <!-- Kick Module -->
+                    <div class="category-card module" id="card-kick">
+                        <div class="module-header">
+                            <span class="indicator-light light-kick"></span>
+                            <h2>KICKS</h2>
+                        </div>
+
+                        <div class="reel-container" data-category="kick">
+                            <div class="reel-viewport">
+                                <div class="reel-track" id="track-kick">
+                                    <div class="reel-item empty">...</div>
+                                </div>
+                            </div>
+                            <div class="knob dummy-knob"></div>
+                        </div>
+
+                        <button class="select-folder-btn" aria-label="Select Kicks Folder">
+                            <span class="icon">📁</span> SELECT FOLDER
+                        </button>
+                        <div class="status-container">
+                            <p class="status-text empty">No folder</p>
+                            <p class="sample-count">-- SAMPLES</p>
+                        </div>
+                    </div>
+
+                    <!-- Snare Module -->
+                    <div class="category-card module" id="card-snare">
+                        <div class="module-header">
+                            <span class="indicator-light light-snare"></span>
+                            <h2>SNARES</h2>
+                        </div>
+                        <div class="reel-container" data-category="snare">
+                            <div class="reel-viewport">
+                                <div class="reel-track" id="track-snare">
+                                    <div class="reel-item empty">...</div>
+                                </div>
+                            </div>
+                            <div class="knob dummy-knob"></div>
+                        </div>
+                        <button class="select-folder-btn" aria-label="Select Snares Folder">
+                            <span class="icon">📁</span> SELECT FOLDER
+                        </button>
+                        <div class="status-container">
+                            <p class="status-text empty">No folder</p>
+                            <p class="sample-count">-- SAMPLES</p>
+                        </div>
+                    </div>
+
+                    <!-- Hat Module -->
+                    <div class="category-card module" id="card-hat">
+                        <div class="module-header">
+                            <span class="indicator-light light-hat"></span>
+                            <h2>HATS</h2>
+                        </div>
+                        <div class="reel-container" data-category="hat">
+                            <div class="reel-viewport">
+                                <div class="reel-track" id="track-hat">
+                                    <div class="reel-item empty">...</div>
+                                </div>
+                            </div>
+                            <div class="knob dummy-knob"></div>
+                        </div>
+                        <button class="select-folder-btn" aria-label="Select Hats Folder">
+                            <span class="icon">📁</span> SELECT FOLDER
+                        </button>
+                        <div class="status-container">
+                            <p class="status-text empty">No folder</p>
+                            <p class="sample-count">-- SAMPLES</p>
+                        </div>
+                    </div>
+
+                    <!-- Perc Module -->
+                    <div class="category-card module" id="card-perc">
+                        <div class="module-header">
+                            <span class="indicator-light light-perc"></span>
+                            <h2>PERCS</h2>
+                        </div>
+                        <div class="reel-container" data-category="perc">
+                            <div class="reel-viewport">
+                                <div class="reel-track" id="track-perc">
+                                    <div class="reel-item empty">...</div>
+                                </div>
+                            </div>
+                            <div class="knob dummy-knob"></div>
+                        </div>
+                        <button class="select-folder-btn" aria-label="Select Percussion Folder">
+                            <span class="icon">📁</span> SELECT FOLDER
+                        </button>
+                        <div class="status-container">
+                            <p class="status-text empty">No folder</p>
+                            <p class="sample-count">-- SAMPLES</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="function-row">
+                    <div class="function-knob">
+                        <span class="knob-label">CHAOS</span>
+                        <div class="knob small-knob"></div>
+                    </div>
+                    <div class="function-knob">
+                        <span class="knob-label">LENGTH</span>
+                        <div class="knob small-knob"></div>
+                    </div>
+                    <div class="function-knob">
+                        <span class="knob-label">DENSITY</span>
+                        <div class="knob small-knob"></div>
+                    </div>
+                    
+                    <div class="function-switch">
+                        <span class="knob-label">FILTER</span>
+                        <div class="toggle-switch">
+                            <span class="toggle-label">LP</span>
+                            <div class="switch-track">
+                                <div class="switch-bat"></div>
+                            </div>
+                            <span class="toggle-label">HP</span>
+                        </div>
+                        <span class="indicator-light light-red"></span>
+                    </div>
+
+                    <div class="function-knob">
+                        <span class="knob-label">SWING</span>
+                        <div class="knob small-knob"></div>
+                    </div>
+                    <div class="function-knob">
+                        <span class="knob-label">VELOCITY</span>
+                        <div class="knob small-knob"></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="lower-panel wood-bottom">
+                <section class="spin-section">
+                    <div class="left-controls">
+                        <div class="lcd-display main-lcd">
+                            <div class="lcd-text">
+                                <p>READY TO SPIN</p>
+                                <p>TURN DIAL TO ROLL</p>
+                            </div>
+                            <div class="lcd-meters">
+                                <div class="meter-bar"></div>
+                                <div class="meter-bar"></div>
+                                <div class="meter-bar"></div>
+                                <div class="meter-bar"></div>
+                            </div>
+                        </div>
+                        <div class="kit-length-control">
+                            <span class="knob-label burnt-text">KIT LENGTH</span>
+                            <div class="slider-container">
+                                <span class="slider-label burnt-text">SHORT</span>
+                                <div class="slider-track">
+                                    <div class="slider-fader"></div>
+                                </div>
+                                <span class="slider-label burnt-text">LONG</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dial-container">
+                        <span class="dial-label burnt-text">TURN TO SPIN</span>
+                        <button class="spin-btn large-dial-btn">
+                            <div class="large-dial">
+                                <div class="dial-indicator"></div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="transport-recess">
+                        <div class="transport-controls">
+                            <span class="transport-label burnt-text">PREVIEW</span>
+                            <div class="transport-buttons">
+                                <button class="preview-btn play-all" title="Play All">▶</button>
+                                <button class="preview-btn stop-btn" title="Stop">■</button>
+                            </div>
+                            <div class="export-group">
+                                <span class="transport-label burnt-text export-label">EXPORT</span>
+                                <button class="preview-btn export-kit" title="Export">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="results-area hidden" style="display: none;"></section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
